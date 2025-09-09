@@ -1,0 +1,70 @@
+<div class="container mt-4">
+  <h2>Checkout</h2>
+
+  <!-- Alerts -->
+  <div *ngIf="successMessage" class="alert alert-success" role="alert">
+    {{ successMessage }}
+  </div>
+  <div *ngIf="errorMessage" class="alert alert-danger" role="alert">
+    {{ errorMessage }}
+  </div>
+
+  <div class="row">
+    <div class="col-md-7">
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <div class="mb-3">
+          <label class="form-label">Shipping Address</label>
+          <textarea
+            formControlName="shippingAddress"
+            class="form-control"
+            rows="4"
+          ></textarea>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Payment Method</label>
+          <select formControlName="paymentMethod" class="form-select">
+            <option value="cod">Cash on Delivery (dummy)</option>
+            <option value="card">Card (dummy)</option>
+          </select>
+        </div>
+
+        <button class="btn btn-primary" type="submit" [disabled]="submitting">
+          {{ submitting ? "Placing order..." : "Place Order" }}
+        </button>
+      </form>
+    </div>
+
+    <div class="col-md-5">
+      <h5>Order Summary</h5>
+      <div *ngIf="cart$ | async as cart; else noCart">
+        <ul class="list-group mb-3">
+          <li class="list-group-item" *ngFor="let item of cart.items">
+            <div class="d-flex justify-content-between">
+              <div>
+                <div class="fw-semibold">{{ item.product.name }}</div>
+                <div class="small text-muted">
+                  {{ item.product.description }}
+                </div>
+                <div class="small text-muted">Qty: {{ item.quantity }}</div>
+              </div>
+              <div class="text-end">
+                <div>${{ item.product.price }}</div>
+                <div class="small text-muted">
+                  ${{ item.quantity * item.product.price }}
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="list-group-item d-flex justify-content-between">
+            <strong>Total</strong>
+            <strong>${{ getTotal(cart) }}</strong>
+          </li>
+        </ul>
+      </div>
+      <ng-template #noCart>
+        <p>Your cart is empty.</p>
+      </ng-template>
+    </div>
+  </div>
+</div>

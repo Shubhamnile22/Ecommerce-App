@@ -1,0 +1,68 @@
+<div class="container my-5">
+  <!-- Loading -->
+  <div *ngIf="loading" class="text-center py-5 text-muted">
+    Loading product...
+  </div>
+
+  <!-- Product Card -->
+  <div
+    *ngIf="!loading && product"
+    class="product-card shadow-lg rounded-5 p-4 bg-white"
+  >
+    <div class="row g-4">
+      <!-- Product Image -->
+      <div class="col-md-6 text-center">
+        <img
+          *ngIf="product.image"
+          [src]="'http://localhost:3000/uploads/products/' + product.image"
+          alt="{{ product.name }}"
+          class="img-fluid rounded-4 product-img"
+        />
+      </div>
+
+      <!-- Product Info -->
+      <div class="col-md-6 d-flex flex-column justify-content-between">
+        <div>
+          <h2 class="product-title mb-3">{{ product.name }}</h2>
+          <p class="product-desc text-secondary mb-4">
+            {{ product.description }}
+          </p>
+
+          <div class="mb-3">
+            <span class="price fs-3 text-success me-3"
+              >$ {{ product.price }}</span
+            >
+            <span
+              class="stock badge"
+              [ngClass]="{
+                'bg-success': product.stock > 0,
+                'bg-danger': product.stock === 0
+              }"
+            >
+              {{ product.stock > 0 ? "In Stock" : "Out of Stock" }}
+            </span>
+          </div>
+
+          <span class="category badge bg-primary mb-4">{{
+            product.category
+          }}</span>
+        </div>
+
+        <div>
+          <button
+            class="btn btn-success btn-lg w-100 mb-2"
+            [disabled]="product.stock === 0"
+            (click)="addToCart(product.id)"
+          >
+            Add to Cart
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Not Found -->
+  <div *ngIf="!loading && !product" class="text-center py-5 text-danger">
+    Product not found.
+  </div>
+</div>

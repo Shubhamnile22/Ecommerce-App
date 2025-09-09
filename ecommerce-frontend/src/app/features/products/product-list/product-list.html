@@ -1,0 +1,52 @@
+<div class="container mt-5">
+  <h2 class="mb-4 text-center text-primary fw-bold">Products</h2>
+
+  @if (loading) {
+  <p class="text-center text-muted">Loading products...</p>
+  } @else {
+  <div class="row g-4">
+    @for (product of products; track product.id) {
+    <div class="col-md-4">
+      <div
+        class="card h-100 product-card shadow-sm border-0 rounded-4 overflow-hidden"
+      >
+        <!-- Product Image -->
+        <img
+          *ngIf="product.image"
+          [src]="'http://localhost:3000/uploads/products/' + product.image"
+          class="card-img-top product-img"
+          alt="{{ product.name }}"
+        />
+
+        <div class="card-body">
+          <h5 class="card-title fw-semibold">{{ product.name }}</h5>
+          <p class="card-text text-secondary small">
+            {{ product.description }}
+          </p>
+          <p class="mb-1"><strong>Price:</strong> ${{ product.price }}</p>
+          <p class="mb-2"><strong>Stock:</strong> {{ product.stock }}</p>
+          <span class="badge bg-primary">{{ product.category }}</span>
+        </div>
+
+        <div
+          class="card-footer bg-white border-0 d-flex justify-content-between"
+        >
+          <a
+            [routerLink]="['/products', product.id]"
+            class="btn btn-sm btn-outline-primary btn-custom-round fw-semibold"
+          >
+            View Details
+          </a>
+          <button
+            class="btn btn-sm btn-primary btn-custom-round fw-semibold"
+            (click)="addToCart(product.id)"
+          >
+            Add to Cart
+          </button>
+        </div>
+      </div>
+    </div>
+    }
+  </div>
+  }
+</div>

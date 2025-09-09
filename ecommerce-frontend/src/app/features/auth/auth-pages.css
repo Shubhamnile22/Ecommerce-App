@@ -1,0 +1,91 @@
+/* Page background: soft gradient */
+.auth-page {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #f0f4f8, #d9e2ec);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Card styling */
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 2.5rem 2rem;
+  border-radius: 1.2rem;
+  border: none;
+  background: #ffffff;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.auth-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+}
+
+/* Heading */
+.auth-heading {
+  text-align: center;
+  font-weight: 700;
+  margin-bottom: 2rem;
+  font-size: 1.8rem;
+}
+
+/* Inputs */
+.form-control {
+  border-radius: 0.6rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid #ced4da;
+  transition: all 0.3s ease;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: #0d6efd;
+  box-shadow: 0 0 10px rgba(13, 110, 253, 0.2);
+}
+
+/* Buttons */
+.auth-btn {
+  width: 100%;
+  font-weight: 600;
+  padding: 0.7rem 1rem;
+  border-radius: 0.6rem;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 123, 255, 0.2);
+}
+
+.auth-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 123, 255, 0.3);
+}
+
+/* Login button blue */
+.btn-primary.auth-btn {
+  background: linear-gradient(135deg, #4a90e2, #007bff);
+  border: none;
+}
+
+/* Register button green */
+.btn-success.auth-btn {
+  background: linear-gradient(135deg, #28a745, #20c997);
+  border: none;
+}
+
+/* Links under buttons */
+.auth-link {
+  display: block;
+  margin-top: 1rem;
+  text-align: center;
+  font-weight: 500;
+  color: #495057;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.auth-link:hover {
+  color: #0d6efd;
+}

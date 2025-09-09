@@ -1,0 +1,65 @@
+<div class="container my-5" *ngIf="order">
+  <div class="order-card p-4 shadow rounded-4 bg-white">
+    <!-- Header -->
+    <div
+      class="order-header mb-4 d-flex justify-content-between align-items-center"
+    >
+      <div>
+        <h2 class="order-id mb-1">Order #{{ order.id }}</h2>
+        <small class="text-muted"
+          >Placed on {{ order.createdAt | date : "medium" }}</small
+        >
+      </div>
+      <span class="badge bg-success fs-6 p-2">Total: ₹{{ order.total }}</span>
+    </div>
+
+    <hr />
+
+    <!-- Shipping & Payment -->
+    <div class="order-info row mb-4">
+      <div class="col-md-6 mb-3">
+        <h5 class="text-primary mb-2">Shipping Address</h5>
+        <p class="text-muted mb-0">{{ order.shippingAddress }}</p>
+      </div>
+      <div class="col-md-6 mb-3">
+        <h5 class="text-primary mb-2">Payment Method</h5>
+        <p class="text-muted mb-0">{{ order.paymentMethod }}</p>
+      </div>
+    </div>
+
+    <hr />
+
+    <!-- Items List -->
+    <h4 class="mb-3 text-primary">Items</h4>
+    <ul class="list-group list-group-flush">
+      <li
+        class="list-group-item item-row d-flex justify-content-between align-items-center"
+        *ngFor="let item of order.items; let i = index"
+        [ngClass]="{ 'bg-light': i % 2 === 0 }"
+      >
+        <div>
+          <strong class="product-name">{{ item.product.name }}</strong>
+          <p class="text-muted mb-1">{{ item.product.description }}</p>
+          <small>Qty: {{ item.quantity }}</small>
+        </div>
+        <div class="text-end">
+          <span>₹{{ item.snapshotPrice }} x {{ item.quantity }}</span
+          ><br />
+          <strong>₹{{ item.snapshotPrice * item.quantity }}</strong>
+        </div>
+      </li>
+    </ul>
+
+    <hr />
+
+    <!-- Footer / Summary -->
+    <div class="d-flex justify-content-end mt-3">
+      <h5>
+        Total: <span class="text-success">₹{{ order.total }}</span>
+      </h5>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="loading" class="text-center text-muted mt-5">Loading order...</div>
+<div *ngIf="error" class="alert alert-danger mt-3">{{ error }}</div>

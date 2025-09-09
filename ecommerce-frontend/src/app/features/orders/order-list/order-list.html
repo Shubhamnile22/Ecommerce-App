@@ -1,0 +1,65 @@
+<div class="container mt-5">
+  <h2 class="mb-4 text-center text-primary fw-bold">My Orders</h2>
+
+  <div *ngIf="loading" class="text-center text-muted">Loading orders...</div>
+  <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+  <div *ngIf="!loading && orders.length > 0" class="row g-4">
+    <div class="col-12" *ngFor="let order of orders">
+      <div class="card shadow-sm border-0 rounded-4 p-4">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <div>
+            <h5 class="mb-1">Order #{{ order.id }}</h5>
+            <small class="text-muted"
+              >Placed on {{ order.createdAt | date : "medium" }}</small
+            >
+          </div>
+          <button
+            class="btn btn-outline-primary btn-sm"
+            (click)="viewDetails(order.id)"
+          >
+            View Details
+          </button>
+        </div>
+
+        <div class="mb-3 d-flex flex-wrap gap-2">
+          <span class="badge bg-success"
+            >Payment: {{ order.paymentMethod | uppercase }}</span
+          >
+          <span class="badge bg-info text-dark"
+            >Shipping: {{ order.shippingAddress }}</span
+          >
+          <span class="badge bg-warning text-dark"
+            >Total: {{ order.total | currency : "USD" }}</span
+          >
+        </div>
+
+        <hr />
+
+        <ul class="list-group list-group-flush">
+          <li
+            *ngFor="let item of order.items"
+            class="list-group-item d-flex justify-content-between align-items-center"
+          >
+            <div>
+              <strong>{{ item.product.name }}</strong> ({{
+                item.product.category
+              }})
+              <span class="text-muted">x{{ item.quantity }}</span>
+            </div>
+            <span class="fw-semibold">{{
+              item.snapshotPrice | currency : "USD"
+            }}</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div
+    *ngIf="!loading && orders.length === 0"
+    class="text-center text-muted mt-5"
+  >
+    <p>You have no past orders.</p>
+  </div>
+</div>

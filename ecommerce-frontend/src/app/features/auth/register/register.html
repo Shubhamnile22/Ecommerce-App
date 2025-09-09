@@ -1,0 +1,33 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <h2 class="auth-heading text-success">Register</h2>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Email</label>
+        <input
+          type="text"
+          class="form-control"
+          formControlName="email"
+          placeholder="Enter your email"
+        />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Password</label>
+        <input
+          type="password"
+          class="form-control"
+          formControlName="password"
+          placeholder="Enter your password"
+        />
+      </div>
+
+      <button class="btn btn-success auth-btn" type="submit">Register</button>
+    </form>
+
+    <a routerLink="/login" routerLinkActive="active-link" class="auth-link"
+      >Already have an account? Login</a
+    >
+  </div>
+</div>

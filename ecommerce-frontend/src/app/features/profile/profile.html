@@ -1,0 +1,75 @@
+<div class="container my-5" *ngIf="!loading; else loadingTpl">
+  <div class="row g-4">
+    <!-- Current Profile -->
+    <div class="col-md-6">
+      <div class="card profile-card shadow rounded-4">
+        <div
+          class="card-header bg-primary text-white d-flex align-items-center"
+        >
+          <i class="bi bi-person-circle me-2 fs-5"></i> Current Details
+        </div>
+        <div class="card-body">
+          <p><strong>Email:</strong> {{ currentProfile?.email }}</p>
+          <p><strong>Username:</strong> {{ currentProfile?.username }}</p>
+          <p><strong>Address:</strong> {{ currentProfile?.address }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit Profile -->
+    <div class="col-md-6">
+      <div class="card profile-card shadow rounded-4">
+        <div
+          class="card-header bg-success text-white d-flex align-items-center"
+        >
+          <i class="bi bi-pencil-square me-2 fs-5"></i> Update Details
+        </div>
+        <div class="card-body">
+          <form [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Email</label>
+              <input
+                formControlName="email"
+                type="email"
+                class="form-control"
+              />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Username</label>
+              <input
+                formControlName="username"
+                type="text"
+                class="form-control"
+              />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Address</label>
+              <input
+                formControlName="address"
+                type="text"
+                class="form-control"
+              />
+            </div>
+
+            <button
+              type="submit"
+              class="btn btn-success w-100 btn-lg"
+              [disabled]="updating"
+            >
+              {{ updating ? "Updating..." : "Update Profile" }}
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #loadingTpl>
+  <div class="text-center mt-5">
+    <div class="spinner-border text-primary" role="status"></div>
+    <p class="mt-2 text-muted">Loading profile...</p>
+  </div>
+</ng-template>

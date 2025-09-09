@@ -1,0 +1,57 @@
+/* Product Card */
+.product-card {
+  transition: transform 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Product Image */
+.product-img {
+  height: 220px;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+
+.product-card:hover .product-img {
+  transform: scale(1.05);
+}
+
+/* Card Footer Buttons */
+.card-footer .btn {
+  transition: all 0.3s;
+}
+
+.card-footer .btn-outline-primary:hover {
+  background-color: #0d6efd;
+  color: #fff;
+  border-color: #0d6efd;
+  /* border-radius: 50px; */
+}
+
+.card-footer .btn-primary:hover {
+  background-color: #0b5ed7;
+  border-color: #0b5ed7;
+}
+
+/* Badge */
+.badge {
+  font-size: 0.8rem;
+  padding: 0.4em 0.6em;
+}
+
+/* Card Footer */
+.card-footer {
+  background-color: #fff;
+  border: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem; /* increased padding for more gap */
+}
+.btn-custom-round {
+  border-radius: 15px; /* Adjust for desired roundness */
+  padding: 10px 20px; /* Adjust padding as needed */
+}
